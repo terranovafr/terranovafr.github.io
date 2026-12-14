@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      if (localStorage.getItem('desktopView') === '1') {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1100');
+        document.documentElement.classList.add('desktop-view');
+      }
+    } catch (e) {}
+  </script>
+  <title>Franco Terranova</title>
+  <meta name="description" content="Franco Terranova, Postdoctoral Researcher at SecLab, UC Santa Barbara. Machine learning for cybersecurity: reinforcement learning, representation learning and language models.">
+  <meta property="og:title" content="Franco Terranova">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://terranovafr.github.io/">
+  <meta property="og:image" content="https://terranovafr.github.io/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/jpeg" href="images/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #59636e;
+      --faint: #e6e9ed;
+      --paper: #ffffff;
+      --link: #1565c0;
+      --link-hover: #0d47a1;
+      --accent: #2f4a6d;
+      --neutral: #f3f4f6;
+      --accent-tint: #eaf1fb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--paper);
+      font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--link); text-decoration: none; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+    a:hover, a:focus { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    strong { font-weight: 600; }
+
+    .page { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 32px; }
+
+    /* Intro */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 40px;
+      align-items: center;
+      padding: 20px 0 28px;
+      border-bottom: 1px solid var(--faint);
+    }
+    .name { margin: 0 0 4px; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.7px; }
+    .role { margin: 0 0 16px; color: var(--muted); }
+    .intro p { margin: 0 0 12px; }
+    .profile-photo { width: 190px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; margin-left: auto; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 16px; font-weight: 500; }
+    .link-divider { color: #c4ccd5; font-weight: 400; }
+
+    /* News (collapsible) */
+    .news { padding: 18px 0; border-bottom: 1px solid var(--faint); }
+    .news summary {
+      list-style: none; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    }
+    .news summary::-webkit-details-marker { display: none; }
+    .news-title { font-size: 19px; font-weight: 700; }
+    .news-latest { flex: 1 1 360px; font-size: 14.5px; }
+    .news-latest .news-date-inline { color: var(--accent); font-weight: 600; margin-right: 6px; }
+    .news-toggle {
+      font-size: 13px; font-weight: 600; color: var(--link);
+      border: 1px solid #cfd9e6; border-radius: 999px; padding: 3px 12px;
+    }
+    .news summary:hover .news-toggle { background: var(--accent-tint); border-color: var(--link); }
+    .news .toggle-close { display: none; }
+    .news[open] .toggle-open { display: none; }
+    .news[open] .toggle-close { display: inline; }
+    .news-body { margin-top: 16px; max-height: 520px; overflow-y: auto; padding-right: 10px; }
+    .news-year {
+      position: sticky; top: 0; z-index: 1;
+      margin: 0; padding: 8px 0 6px; background: var(--paper);
+      font-size: 13px; font-weight: 700; letter-spacing: .6px; color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+    .news-list { list-style: none; margin: 0 0 14px; padding: 0; }
+    .news-list li {
+      display: grid; grid-template-columns: 96px 1fr; gap: 14px;
+      padding: 8px 0; border-bottom: 1px solid var(--faint);
+      font-size: 14.5px; line-height: 1.55; color: var(--text);
+    }
+    .news-date { color: var(--muted); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+    /* Research */
+    .section-heading { margin: 30px 0 0; font-size: 23px; line-height: 1.2; font-weight: 700; letter-spacing: -0.3px; }
+    .section-note { margin: 6px 0 4px; color: var(--muted); }
+    .paper {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 26px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--faint);
+    }
+    .paper:last-of-type { border-bottom: 0; }
+    .paper > div { min-width: 0; }
+    .paper-media {
+      width: 190px; height: 130px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--faint); border-radius: 6px; padding: 8px; background: #fff;
+    }
+    .paper-media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .paper-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 3px; }
+    .paper-title { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--text); }
+    .venues { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .venue-btn {
+      display: inline-block; white-space: nowrap;
+      font-size: 12.5px; font-weight: 600; line-height: 1.5;
+      color: var(--link); background: var(--accent-tint);
+      border: 1px solid #cfdcee; border-radius: 4px; padding: 1px 8px;
+    }
+    .venue-btn:hover, .venue-btn:focus { background: var(--link); border-color: var(--link); color: #fff; text-decoration: none; }
+    .venue-btn.preprint { color: var(--muted); background: var(--neutral); border-color: var(--faint); }
+    .venue-btn.preprint:hover { background: var(--muted); border-color: var(--muted); color: #fff; }
+    .authors { font-size: 14px; color: var(--text); }
+    .authors a { color: var(--text); text-decoration: underline; text-decoration-color: #d0d7de; text-underline-offset: 3px; }
+    .authors a:hover { text-decoration-color: currentColor; }
+    .authors strong { font-weight: 700; }
+    .paper p { margin: 7px 0 6px; font-size: 14.5px; }
+    .paper-links { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    .paper-links a, .project-links a {
+      font-size: 13px; font-weight: 500;
+      text-decoration: underline; text-decoration-color: #bdc8d5; text-underline-offset: 4px;
+    }
+    .paper-links a:hover, .project-links a:hover { text-decoration-color: currentColor; }
+
+    /* Other projects (4 blocks) */
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
+    .project { border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .project-media { display: flex; align-items: center; justify-content: center; height: 120px; background: #fff; border-bottom: 1px solid var(--faint); padding: 8px; }
+    .project-media.photo { padding: 0; }
+    .project-media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .project-media.photo img { width: 100%; height: 100%; object-fit: cover; }
+    .project-body { padding: 10px 12px 12px; }
+    .project-title { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+    .project-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0 10px; line-height: 1.7; }
+    .project-links a { font-size: 12.5px; }
+
+    /* Compact sections */
+    .compact { padding: 22px 0; border-top: 1px solid var(--faint); }
+    .compact h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.2; }
+    .compact ul { margin: 0; padding-left: 18px; }
+    .compact li { margin: 3px 0; }
+    .compact .muted { color: var(--muted); }
+    .compact .intro-line { margin: 0 0 6px; }
+    .label { font-weight: 600; color: var(--text); }
+
+    .footer { padding: 18px 0 8px; border-top: 1px solid var(--faint); color: var(--muted); font-size: 13px; text-align: right; }
+
+    .mobile-only { display: none; }
+    .view-switch { display: none; text-align: center; padding: 4px 0 18px; font-size: 15px; font-weight: 500; }
+    .desktop-view .view-switch { display: block; }
+    @media (max-width: 760px) { .view-switch { display: block; } }
+    .view-switch .back-mobile { display: none; }
+    .desktop-view .view-switch .back-mobile { display: inline; }
+    @media (max-width: 760px) {
+      .desktop-only { display: none; }
+      .mobile-only { display: revert; }
+    }
+    @media (max-width: 860px) {
+      .projects { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 15.5px; }
+      .page { width: calc(100% - 36px); padding-top: 22px; }
+
+      /* Intro: small photo next to name and role, text below at full width */
+      .intro { grid-template-columns: 84px 1fr; column-gap: 16px; row-gap: 0; align-items: center; padding: 6px 0 24px; }
+      .intro > div:first-child { display: contents; }
+      .intro > div:last-child { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+      .profile-photo { width: 84px; margin: 0; border-radius: 50%; }
+      .name { grid-column: 2; grid-row: 1; align-self: end; font-size: 26px; letter-spacing: -0.4px; }
+      .role { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 14px; line-height: 1.45; }
+      .intro p:not(.role), .intro .link-row { grid-column: 1 / -1; }
+      .role + p { margin-top: 18px; }
+      .link-row { gap: 2px 18px; font-size: 15px; }
+      .link-divider { display: none; }
+      .link-row a { padding: 4px 0; }
+
+      /* News */
+      .news-latest { flex-basis: 100%; order: 3; }
+      .news-toggle { margin-left: auto; padding: 5px 14px; }
+      .news-body { max-height: 65vh; }
+      .news-list li { grid-template-columns: 1fr; gap: 1px; padding: 10px 0; }
+
+      /* Research entries: figure on top, then text */
+      .section-heading { font-size: 22px; }
+      .paper { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
+      .paper-media { width: 100%; height: 150px; }
+      .paper-title { font-size: 16.5px; }
+      .venue-btn { font-size: 13px; padding: 3px 10px; }
+      .paper p { font-size: 15px; }
+
+      /* Bigger tap targets for link lists */
+      .paper-links, .project-links { gap: 2px 14px; }
+      .paper-links a, .project-links a { font-size: 14px; padding: 5px 0; line-height: 1.4; }
+
+      .compact h2 { font-size: 20px; }
+      .compact li { margin: 6px 0; }
+    }
+    @media (max-width: 520px) {
+      .projects { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .project-media { height: 92px; padding: 4px; }
+      .project-body { padding: 8px 9px 10px; }
+      .project-title { font-size: 13.5px; }
+      .project-sub { font-size: 12px; line-height: 1.4; margin-bottom: 4px; }
+      .project-links { gap: 0 8px; }
+      .project-links a { font-size: 12.5px; padding: 3px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- ================= INTRO ================= -->
+    <header class="intro">
+      <div>
+        <h1 class="name">Franco Terranova</h1>
+        <p class="role">Postdoctoral Researcher · SecLab, UC Santa Barbara</p>
+
+        <p>
+          I am a postdoctoral researcher at <a href="https://seclab.cs.ucsb.edu">SecLab</a>, UC Santa Barbara, under the supervision of
+          <a href="https://sites.cs.ucsb.edu/~vigna/">Giovanni Vigna</a> and <a href="https://sites.cs.ucsb.edu/~chris/">Christopher Kruegel</a>.
+          <strong>My research lies at the intersection of machine learning and cybersecurity, with a focus on reinforcement learning,
+          representation learning and language models for threat intelligence and proactive defense.</strong>
+        </p>
+        <p class="mobile-only">
+          I received my Ph.D. from <a href="https://www.univ-lorraine.fr">Université de Lorraine</a> and <a href="https://team.inria.fr/resist/">Inria</a>
+          under the supervision of <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a> and <a href="https://members.loria.fr/IChrisment/">Isabelle Chrisment</a>,
+          with research visits at the University of Waterloo and UPC Barcelona. Before that, I was at <a href="https://www.fnal.gov">Fermilab</a> and the
+          <a href="https://www.esa.int/About_Us/EAC/Spaceship_EAC">European Space Agency</a>.
+        </p>
+        <p class="desktop-only">
+          I received my Ph.D. from <a href="https://www.univ-lorraine.fr">Université de Lorraine</a> and <a href="https://team.inria.fr/resist/">Inria</a>
+          under the supervision of <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a> and <a href="https://members.loria.fr/IChrisment/">Isabelle Chrisment</a>.
+          During my Ph.D., I was a visiting researcher at the University of Waterloo, hosted by <a href="https://rboutaba.cs.uwaterloo.ca">Raouf Boutaba</a> and
+          <a href="https://uwaterloo.ca/scholar/nlimam">Noura Limam</a>, and at the <a href="https://bnn.upc.edu/">Barcelona Neural Networking Center</a> (UPC),
+          hosted by <a href="https://people.ac.upc.edu/acabello/">Albert Cabellos</a>.
+          Before that, I was a visiting researcher at Fermilab's <a href="https://deepskieslab.com">Deep Skies Lab</a> with <a href="http://briandnord.com/bio">Brian Nord</a>,
+          a summer intern at <a href="https://www.fnal.gov">Fermilab</a> working on GlideinWMS, and an AI/ML intern in the
+          <a href="https://www.esa.int/About_Us/EAC/Spaceship_EAC">Spaceship EAC</a> team at the European Space Agency.
+        </p>
+
+        <nav class="link-row" aria-label="Profile links">
+          <a href="mailto:franco_terranova@ucsb.edu">Email</a><span class="link-divider">|</span>
+          <a href="files/CV.pdf">CV</a><span class="link-divider">|</span>
+          <a href="https://scholar.google.com/citations?user=uG7VFVUAAAAJ&hl=en">Google Scholar</a><span class="link-divider">|</span>
+          <a href="https://github.com/terranovafr">GitHub</a><span class="link-divider">|</span>
+          <a href="https://www.linkedin.com/in/franco-terranova-1092b316a/">LinkedIn</a><span class="link-divider">|</span>
+          <a href="https://dblp.org/pid/362/3164.html">DBLP</a><span class="link-divider">|</span>
+          <a href="https://orcid.org/0009-0001-6989-2655">ORCID</a><span class="link-divider">|</span>
+          <a href="https://theses.hal.science/tel-05797006/file/DDOC_T_2026_0116_TERRANOVA.pdf">Ph.D. Thesis</a>
+        </nav>
+      </div>
+      <div>
+        <img class="profile-photo" src="images/profile.jpg" alt="Franco Terranova">
+      </div>
+    </header>
+
+    <!-- ================= NEWS (collapsible) ================= -->
+    <details class="news" id="news">
+      <summary>
+        <span class="news-title">News</span>
+        <span class="news-latest"><span class="news-date-inline">Nov 2026</span>Started a postdoc at SecLab, UC Santa Barbara.</span>
+        <span class="news-toggle"><span class="toggle-open">Show all news</span><span class="toggle-close">Hide news</span></span>
+      </summary>
+      <div class="news-body">
+        <h3 class="news-year">2026</h3>
+        <ul class="news-list">
+          <li><span class="news-date">Nov 23</span><span>Started a postdoctoral position at <a href="https://seclab.cs.ucsb.edu">SecLab</a>, University of California, Santa Barbara (UCSB)!</span></li>
+          <li><span class="news-date">Nov 21</span><span>Delivered a tutorial titled <a href="https://victor.darvariu.me/log2026.html">"Reinforcement Learning for Graph Combinatorial Optimization"</a> at <a href="https://logconference.org/schedule-tutorials/">Learning on Graphs (LoG) 2026</a>.</span></li>
+          <li><span class="news-date">Nov 15</span><span>Presented our paper, <a href="https://hal.science/hal-05749810v1">"When Performance Meets Security: Reducing Attack Paths in Virtual Machine Placement via Reinforcement Learning"</a>, at the <a href="https://aisec.cc/">19th ACM Workshop on Artificial Intelligence and Security (AISec)</a> in The Hague, Netherlands.</span></li>
+          <li><span class="news-date">Oct 9</span><span><strong>Completed my Ph.D.!</strong> Earned my doctoral degree from Université de Lorraine. <a href="https://theses.hal.science/tel-05797006/file/DDOC_T_2026_0116_TERRANOVA.pdf">Read my thesis</a>.</span></li>
+          <li><span class="news-date">Aug 30</span><span>Serving as an Area Chair for the <a href="https://neurreps.org/">NeurReps</a> workshop at NeurIPS 2026.</span></li>
+          <li><span class="news-date">Aug 15</span><span>One-week research visit to <a href="https://dkondo-lab.github.io/">Kondo’s Laboratory at the University of Tokyo</a> for research collaboration.</span></li>
+          <li><span class="news-date">Jul 1</span><span>Presented the paper <a href="https://hal.science/hal-05500820v1">"Multi-Taxonomy Vulnerability Classification with Hierarchically Finetuned Language Models"</a> at the <a href="https://www.dimva.org/dimva2026/">23rd Conference on Detection of Intrusions and Malware &amp; Vulnerability Assessment (DIMVA 2026)</a> in Chania, Greece.</span></li>
+          <li><span class="news-date">Jun 22</span><span>Delivered the research talk <em>"Learning Generalizable Graph Heuristics via Reinforcement Learning with Applications to Attack Path Discovery"</em> at <a href="https://www.epfl.ch/en/">EPFL</a> (Lausanne, Switzerland) and the INRIA-<a href="https://cispa.de/en">CISPA</a> 2026 Workshop (Saarbrücken, Germany).</span></li>
+          <li><span class="news-date">Jun 8</span><span>Presented <a href="https://superviz.inria.fr/assets/pdf/plenary_26_06/CVE-LMTune_Framework.pdf">"CVE-LMTune: A Framework for Automated Vulnerability Classification with Language Models"</a> at the <a href="https://superviz.inria.fr/seminars/">SuperviZ Plenary Seminar</a>, Campus Cyber Defense, Paris, France.</span></li>
+          <li><span class="news-date">May 6</span><span>Released the <a href="https://hal.science/hal-05620445/">preprint</a> of <em>"Projecting Latent RL Actions: Towards Generalizable and Scalable Graph Combinatorial Optimization"</em>, along with the accompanying <a href="https://github.com/terranovafr/LaGCO-RL">LaGCO-RL</a> open-source library.</span></li>
+          <li><span class="news-date">May 1</span><span>Serving as a reviewer for <a href="https://neurips.cc/Conferences/2026/">NeurIPS 2026</a>, the <a href="https://onlinelibrary.wiley.com/journal/10991190">International Journal of Network Management</a>, and <a href="https://www.comsoc.org/publications/journals/ieee-transactions-network-and-service-management">IEEE Transactions on Network and Service Management</a>.</span></li>
+          <li><span class="news-date">Apr 23</span><span>Presented the tool "Continuous CyberBattleSim" as an <a href="https://blackhat.com/asia-26/arsenal/schedule/index.html#continuous-cyberbattlesim-a-more-realistic-simulation-for-ai-driven-attack-path-discovery-49908">Arsenal session</a> at Black Hat Asia 2026 in Singapore.</span></li>
+          <li><span class="news-date">Mar 1</span><span>Teaching Assistant for the Data Science course at <a href="https://idmc.univ-lorraine.fr">IDMC</a>.</span></li>
+          <li><span class="news-date">Feb 6</span><span>Tool <i>CVE-LMTune</i>, a tool for tuning LMs for Multi-Taxonomy Vulnerability Classification, released to the public on <a href="https://github.com/terranovafr/CVE-LMTune">Github</a>.</span></li>
+          <li><span class="news-date">Jan 30</span><span>Reviewing for the <a href="https://noms2026.ieee-noms.org/">NOMS 2026</a> and <a href="https://attend.ieee.org/wcci-2026/ijcnn-2026-topics/">IJCNN 2026</a> conferences.</span></li>
+        </ul>
+        <h3 class="news-year">2025</h3>
+        <ul class="news-list">
+          <li><span class="news-date">Nov 26</span><span>Presentation <em>"De la sélection de paradigmes à la validation statistique : principes et bonnes pratiques en apprentissage automatique"</em> at the <a href="https://www.loria.fr/event/atelier-du-pole-am2i-mise-en-place-de-lia/">Atelier "Mise en place de l'IA"</a> du Pôle AM2I de l'Université de Lorraine, Nancy, France.</span></li>
+          <li><span class="news-date">Nov 10</span><span>Starting research internship at the <a href="https://bnn.upc.edu/">Barcelona Neural Networking Center</a> of the Universitat Politècnica de Catalunya, Barcelona, Spain.</span></li>
+          <li><span class="news-date">Nov 5</span><span>Presentation <em>"Learning to Predict Cyber Attack Paths with RL Agents"</em> at the <a href="https://project.inria.fr/FranceJapanICST/9th-franco-japanese-cybersecurity-workshop-november-5th-7th-2025/">9th Franco-Japanese Cybersecurity Workshop</a>, Tokyo, Japan.</span></li>
+          <li><span class="news-date">Nov 4</span><span>Presentation <em><a href="https://si.u-tokyo.ac.jp/news/2025%e5%b9%b411%e6%9c%884%e6%97%a5-si-%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc%e5%8d%94%e5%8a%9b%e3%82%bb%e3%83%9f%e3%83%8a%e3%83%bc-pierre-francois-gimenez-%e6%b0%8f%ef%bc%8cfranco-terranova-%e6%b0%8f/">"Modeling Attacker Behavior with RL Agents to Anticipate Critical Vulnerability Paths"</a></em> at the <a href="https://si.u-tokyo.ac.jp/en/">Security Informatics education and research center - 東京大学</a>, University of Tokyo, Japan.</span></li>
+          <li><span class="news-date">Oct 21</span><span>Presentation of the paper <a href="https://hal.science/hal-05182437v1"><em>Scalable and Generalizable RL Agents for Attack Path Discovery via Continuous Invariant Spaces</em></a> at the <a href="https://raid2025.github.io">28th International Symposium on Research in Attacks, Intrusions and Defenses (RAID 2025)</a>, Gold Coast, Australia.</span></li>
+          <li><span class="news-date">Oct 3</span><span>Hosting the interactive stand <a href="https://www.instagram.com/reel/DO8uqGEDd0E/">L’IA mène l’offensive</a> during <a href="https://www.echosciences-grandest.fr/uploads/attachment/attached_file/23347673/01-_Programme_-_Nuit_de_la_Science.pdf">Nuit de la Science</a> (Nancy) and <a href="https://www.fetedelascience.fr/quand-l-ia-anticipe-les-hackers">Quand l’IA anticipe les hackers</a> at the <a href="https://www.fetedelascience.fr/">Fête de la Science</a> (Nancy).</span></li>
+          <li><span class="news-date">Sep 25</span><span>Participation to the <a href="https://superviz.inria.fr">SuperViZ Plénière</a> at <a href="https://www.laas.fr/fr/">LAAS-CNRS</a> in Toulouse, France.</span></li>
+          <li><span class="news-date">Sep 17</span><span>Holding Tutorial on <a href="https://deeploria.netlify.app">Meta Reinforcement-Learning</a> within the DeepLorIA network (<a href="https://www.youtube.com/watch?v=k9VhXqVGkII">video</a>).</span></li>
+          <li><span class="news-date">Sep 8</span><span>Teaching Assistant for the <a href="https://idmc.univ-lorraine.fr">IDMC</a> courses: "Probabilities and Statistics" @ M1TAL, "Project Management Tools" @ M1TAL, and "Introduction to Natural Language Processing" @ M1TAL.</span></li>
+          <li><span class="news-date">Sep 1</span><span>Holding Tutorial "Meta-Learning for Reinforcement Learning: Generalizing Agents to Unseen Scenarios" at the <a href="https://easss.upb.ro">European Agent Systems Summer School (EASSS) 2025</a>.</span></li>
+          <li><span class="news-date">Aug 7</span><span>Participation to the <a href="https://www.oxfordml.school/2025-replearning">Oxford Machine Learning Summer School</a> on Representation Learning and Generative AI.</span></li>
+          <li><span class="news-date">Jul 15</span><span>Tool <a href="https://github.com/terranovafr/C-CyberBattleSim">Continuous CyberBattleSim</a>, extension of <a href="https://github.com/microsoft/CyberBattleSim">Microsoft CyberBattleSim</a>, released to the public on <a href="https://github.com/terranovafr/C-CyberBattleSim">Github</a> and <a href="https://gitlab.inria.fr/resist/C-CyberBattleSim">Gitlab</a>.</span></li>
+          <li><span class="news-date">Jun 23</span><span>Reviewing for the <a href="https://neurips.cc/Conferences/2025/CallForPositionPapers">NeurIPS 2025 Position Paper Track</a>.</span></li>
+          <li><span class="news-date">Jun 18</span><span>Jury member for the review of M1 TAL&SC semester projects at <a href="https://idmc.univ-lorraine.fr">IDMC</a>.</span></li>
+          <li><span class="news-date">Apr 9</span><span>Patent <a href="https://patents.google.com/patent/US20250111507A1/en">"Mobile Device and Computer-Implemented Method for Real-Time Retinal Diagnosis, Data Processing Apparatus, Computer Program, and Computer-Readable Medium,"</a> developed during the internship at the European Space Agency, has been published under both <a href="https://patents.google.com/patent/US20250111507A1/en">US</a> and <a href="https://patents.google.com/patent/EP4535282A1/en">EU</a> patent systems.</span></li>
+          <li><span class="news-date">Apr 3</span><span>Holding Masterclass <a href="https://www.youtube.com/watch?v=tbexNO-rT18">"Can AI Help Us Understand Vulnerabilities? Exploring AI-driven Approaches to Cybersecurity"</a> at the <a href="https://europe.forum-incyber.com/programme-2025/">Forum InCyber Europe</a> in Lille, France.</span></li>
+          <li><span class="news-date">Mar 11</span><span>Presentation "Discovering Critical Vulnerability Paths with RL Agents: Enhancing Generalization and Scalability" at the <a href="https://superviz.inria.fr/seminars/">SuperViZ Meeting</a> in Campus Cyber La Defense, Paris, France.</span></li>
+          <li><span class="news-date">Feb 15</span><span>Reviewing manuscripts for the International Joint Conference on Neural Networks (<a href="https://2025.ijcnn.org">IJCNN</a>) 2025, and the 7th IEEE Symposium on Computers & Informatics (<a href="https://www.isci.asia">ISCI</a>) 2025.</span></li>
+          <li><span class="news-date">Jan 13</span><span>Commitee member and reviewer for the "Session thèse" contributions of <a href="https://ressi2025.sciencesconf.org/?lang=fr">RESSI</a> (Rendez-Vous de la Recherche et de l'Enseignement de la Sécurité des Systèmes d'Information) 2025.</span></li>
+          <li><span class="news-date">Jan 6</span><span>Supervising M1 SC&TAL students for the project "Automated Mapping of Vulnerabilities to MITRE ATT&CK Techniques Using Natural Language Processing" at <a href="https://idmc.univ-lorraine.fr">IDMC</a>.</span></li>
+          <li><span class="news-date">Jan 6</span><span>Teaching Assistant for the <a href="https://idmc.univ-lorraine.fr">IDMC</a> courses: "Symbolic AI" @ M1Sc/TAL, "Data Science" @ M1TAL, and "Méthodes et outils pour le comportement humain" @ M2Sc.</span></li>
+        </ul>
+        <h3 class="news-year">2024</h3>
+        <ul class="news-list">
+          <li><span class="news-date">Dec 19</span><span>Reviewing manuscripts for the <a href="https://sites.google.com/view/marw-ai-agents">AAAI MARW</a>: Multi-Agent AI in the Real World Workshop.</span></li>
+          <li><span class="news-date">Nov 25 – Dec 6</span><span>Return as visiting researcher at the University of Waterloo - <a href="https://cs.uwaterloo.ca">David Cheriton School of Computer Science</a>.</span></li>
+          <li><span class="news-date">Nov 6</span><span>Holding Tutorial <a href="https://gitlab.inria.fr/fterrano/deeploria">Reinforcement and Deep Reinforcement Learning: Theory and Hands-On Lab for Setting Up a Training Environment</a> within the DeepLorIA network.</span></li>
+          <li><span class="news-date">Oct 14</span><span>Launched the network <a href="https://gitlab.inria.fr/fterrano/deeploria">DeepLorIA</a> for AI knowledge sharing and collaboration within the <a href="https://www.loria.fr">LORIA</a> laboratory.</span></li>
+          <li><span class="news-date">Sep 30</span><span>Presentation of the paper <a href="https://hal.science/hal-04662428">"Leveraging Deep Reinforcement Learning for Cyber-Attack Paths Prediction: Formulation, Generalization, and Evaluation"</a> at the <a href="https://raid2024.github.io">RAID Conference 2024</a>.</span></li>
+          <li><span class="news-date">Sep 1</span><span>Reviewing manuscripts for the <a href="https://www.sciencedirect.com/journal/computational-and-structural-biotechnology-journal">Computational and Structural Biotechnology Journal</a>.</span></li>
+          <li><span class="news-date">Aug 20</span><span>Holding Tutorial on Deep Reinforcement Learning and Environment Setup at the <a href="https://euramas.github.io/easss2024/">European Agent Systems Summer School (EASSS) 2024</a>.</span></li>
+          <li><span class="news-date">Jun 15 – Jul 15</span><span>Visiting research period at the University of Waterloo - <a href="https://cs.uwaterloo.ca">David Cheriton School of Computer Science</a> under the supervision of <a href="https://rboutaba.cs.uwaterloo.ca">Raouf Bouataba</a>.</span></li>
+          <li><span class="news-date">Jun 7</span><span>Volunteering as a scrutineer for the European Elections for Italian citizens residing in Nancy, France.</span></li>
+          <li><span class="news-date">May 31</span><span>Participation to the <a href="https://new.ultrahack.org/hackathons/eudis-hackathon-2024-italy">European Union Defense Innovation Scheme Hackaton</a>, proposing a GNN-LM Reaction Network.</span></li>
+          <li><span class="news-date">May 31</span><span>Participation to the NVIDIA Workshop on <a href="https://www.i-aida.org/course/nvidia-dli-generative-ai-with-diffusion-models/">Generative AI with Diffusion Models</a>.</span></li>
+          <li><span class="news-date">May 9</span><span>Co-author of abstract presented to the <a href="https://www.asma.org/scientific-meetings/asma-annual-scientific-meeting">94th Aerospace Medical Association Annual Scientific Meeting</a>.</span></li>
+          <li><span class="news-date">Mar 19</span><span>Presentation of the Ph.D. project at the SuperviZ Meeting (PEPR France 2030) in INRIA Rennes.</span></li>
+          <li><span class="news-date">Feb 17</span><span>Participation to the course <a href="https://www.i-aida.org/course/uncertainty-ml/">Uncertainty Estimation in Machine Learning</a> organized by the University of Groningen.</span></li>
+          <li><span class="news-date">Jan 21</span><span>Participation to the <a href="https://www.sintef.no/projectweb/geilowinterschool/2024-winter-school/">Geilo Winter School 2024</a> on Graphs & Applications.</span></li>
+        </ul>
+        <h3 class="news-year">2023</h3>
+        <ul class="news-list">
+          <li><span class="news-date">Dec 15</span><span>Paper "Self-Driving Telescopes: Autonomous Scheduling of Astronomical Observation Campaigns with Offline Reinforcement Learning" accepted at the <a href="https://ml4physicalsciences.github.io/2023/"> NeurIPS Workshop Machine Learning and the Physical Sciences</a>.</span></li>
+          <li><span class="news-date">Nov 27</span><span>Presentation of the Poster "Reinventing Astronomical Survey Scheduling with Reinforcement Learning: Unveiling the Potential of Self-Driving Telescopes" at the <a href="https://indico.iap.fr/event/1/">ML-IAP/CCA 2023 Conference</a>.</span></li>
+          <li><span class="news-date">Oct 30</span><span>Presentation of the Poster "Unlocking Autonomous Telescopes through Reinforcement Learning: An Offline Framework and Insights from a Case Study" at the <a href="https://indico.cern.ch/event/1202995/overview">Hammers & Nails 2023 Conference</a>.</span></li>
+          <li><span class="news-date">Oct 11</span><span>Enrolled as PhD Student in the <a href="https://team.inria.fr/resist/">RESIST Team</a> based at the Université de Lorraine and INRIA, under the <a href="https://superviz.inria.fr">France 2030 PEPR SuperviZ</a> Project.</span></li>
+          <li><span class="news-date">Oct 10</span><span>Talk "Self-driving Telescope Schedules: A Framework for Training RL Agents based on Telescope Data" at the <a href="https://indico.cern.ch/event/1252095/contributions/5593573/attachments/2731405/4748447/Presentation.pdf">PyHEP 2023</a> Workshop.</span></li>
+          <li><span class="news-date">Oct 3</span><span>Both co-authored papers <a href="https://iafastro.directory/iac/paper/id/79035/summary/">"Federated learning for space medicine research and its application for Spaceflight Associated Neuro-ocular Syndrome (SANS)"</a> and <a href="https://iafastro.directory/iac/paper/id/79032/summary/">"An artificial intelligence method for autonomous monitoring of the retina for medical applications in space and extreme environments"</a> accepted at the <a href="https://www.iafastro.org/events/iac/iac-2023/">74th International Astronautical Congress 2023</a>.</span></li>
+          <li><span class="news-date">Sep 22</span><span>Completed <a href="https://computer.ing.unipi.it/aide-lm">Master's Degree in Artificial Intelligence and Data Engineering</a> at the University of Pisa.</span></li>
+          <li><span class="news-date">Jul 31</span><span>Co-author of Technology Development and Demonstration "Monitoring retina changes associated with SANS aboard ISS as preparation for countermeasure support and deep space missions" presented to the <a href="https://issconference.org/past_conference/2023/">12th Annual International Space Station Research and Development Conference</a>.</span></li>
+          <li><span class="news-date">Jul 28</span><span>Sprint Lesson on Reinforcement Learning at the Fermilab Cross-lab AI Meetings.</span></li>
+          <li><span class="news-date">Jul 7</span><span>Spaceship EAC Team <a href="https://www.youtube.com/watch?v=fW_xDUYDmQ0">Talk</a> invited to the <a href="https://www.bigtechday.com/en/look-back/big-techday/23">TNG Big Techday 2023</a>.</span></li>
+          <li><span class="news-date">Jun 27</span><span>Talk "Telescopes Drive Themselves: Optimizing Cosmic Survey Scheduling with Reinforcement Learning" at the <a href="https://indico.fnal.gov/event/59506/contributions/269980/">Fermilab New Perspectives 2023</a>.</span></li>
+          <li><span class="news-date">Jun 6</span><span>Poster "Regolift: Modular Regolith Transport Solution for the Moon" at the <a href="https://isruinfo.com/public/index.php?page=srr_23">Space Resources Roundtable Conference</a> organized by the Colorado School of Mines.</span></li>
+          <li><span class="news-date">Jun 1</span><span>Participation to the <a href="https://www.overthedustymoon.com">Over The Dusty Moon Challenge</a> as part of the <a href="http://spaceshipeac.nicepage.io/Home.html">Spaceship EAC Team</a>, ranked 3rd place.</span></li>
+          <li><span class="news-date">May 15</span><span>Started Master Thesis Research Visiting at the Fermi National Accelerator Laboratory in the <a href="https://deepskieslab.com">Deep Skies Lab</a> under the supervision of <a href="http://briandnord.com/bio">Brian Nord</a>.</span></li>
+          <li><span class="news-date">Feb 4</span><span>Part of the European Space Agency's Booth Staff at the <a href="https://www.esa.int/Space_in_Member_States/France/Lyon_Retrouvez_l_ESA_au_Festival_Yggdrasil_les_4_et_5_fevrier">Festival Yggdrasil Eurexpo Lyon</a>.</span></li>
+        </ul>
+        <h3 class="news-year">2022</h3>
+        <ul class="news-list">
+          <li><span class="news-date">Nov 1</span><span>Enrolled as AI/ML Engineer Intern in the <a href="https://www.esa.int/About_Us/EAC/Spaceship_EAC">Spaceship EAC Team</a> based at the European Space Agency.</span></li>
+          <li><span class="news-date">Jul 25</span><span>Participation to the <a href="https://internships.fnal.gov/italian-student-programs/">Italian Summer School</a> at the Fermi National Accelerator Laboratory.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ================= RESEARCH ================= -->
+    <h2 class="section-heading" id="research">Research</h2>
+    <p class="section-note">Full list on <a href="https://scholar.google.com/citations?user=uG7VFVUAAAAJ&hl=en">Google Scholar</a>.</p>
+
+    <article class="paper">
+      <a class="paper-media" href="https://hal.science/hal-05620445/"><img src="images/research/lagco.png" alt="Graph embedded by a GNN, with a projection agent acting in the latent space" loading="lazy"></a>
+      <div>
+        <div class="paper-head">
+          <span class="paper-title">Projecting Latent RL Actions: Towards Generalizable and Scalable Graph Combinatorial Optimization</span>
+          <span class="venues"><a class="venue-btn preprint" href="https://hal.science/hal-05620445/">Preprint 2026</a></span>
+        </div>
+        <div class="authors"><strong>Franco Terranova</strong>, Guillermo Bernárdez, <a href="https://people.ac.upc.edu/acabello/">Albert Cabellos-Aparicio</a>, <a href="https://www.ninamiolane.com">Nina Miolane</a>, <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a></div>
+        <p class="desktop-only">RL agents operate in continuous GNN embedding spaces, projecting decisions onto graph elements to scale and generalize across classical and real-world combinatorial optimization problems (e.g., Max-Cut and traffic engineering).</p>
+        <p class="mobile-only">RL agents operate in continuous GNN embedding spaces, projecting decisions onto graph elements to scale and generalize across combinatorial optimization problems (e.g., Max-Cut and traffic engineering).</p>
+        <div class="paper-links">
+          <a href="https://github.com/terranovafr/LaGCO-RL">LaGCO-RL (GitHub)</a>
+          <a href="https://victor.darvariu.me/log2026.html">LoG 2026 Tutorial</a>
+          <a href="https://www.youtube.com/live/xsfx0iiZAak?si=YnKO7O2N7LpGR4eY&t=24638">Tutorial Video</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <a class="paper-media" href="https://hal.science/hal-05749810v1"><img src="images/research/aisec26.png" alt="Attack chain across co-located VMs through a hypervisor vulnerability" loading="lazy"></a>
+      <div>
+        <div class="paper-head">
+          <span class="paper-title">When Performance Meets Security: Reducing Attack Paths in Virtual Machine Placement via Reinforcement Learning</span>
+          <span class="venues"><a class="venue-btn" href="https://hal.science/hal-05749810v1">AISec 2026</a></span>
+        </div>
+        <div class="authors"><strong>Franco Terranova</strong>, <a href="https://uwaterloo.ca/scholar/nlimam">Noura Limam</a>, <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a>, <a href="https://members.loria.fr/IChrisment/">Isabelle Chrisment</a>, <a href="https://rboutaba.cs.uwaterloo.ca">Raouf Boutaba</a></div>
+        <p class="desktop-only">Multi-agent RL framework balancing security and performance in VM placement: an attacker agent learns multi-step attack paths exploiting hypervisor vulnerabilities and VM co-location, while a defender agent dynamically readjusts placements to reduce attack surfaces and preserve performance.</p>
+        <p class="mobile-only">Multi-agent RL framework balancing security and performance in VM placement: an attacker agent learns multi-step attack paths, while a defender agent readjusts placements to reduce attack surfaces.</p>
+        <div class="paper-links">
+          <a href="https://aisec.cc/">AISec Workshop</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <a class="paper-media" href="https://hal.science/hal-05500820v1"><img src="images/research/dimva26.png" alt="A language model classifies a CVE description into MITRE ATT&CK tactics" loading="lazy"></a>
+      <div>
+        <div class="paper-head">
+          <span class="paper-title">Multi-Taxonomy Vulnerability Classification with Hierarchically Finetuned Language Models</span>
+          <span class="venues">
+            <a class="venue-btn" href="https://hal.science/hal-05500820v1" title="Multi-Taxonomy Vulnerability Classification with Hierarchically Finetuned Language Models">DIMVA 2026</a>
+            <a class="venue-btn preprint" href="https://hal.science/hal-05842171/" title="Automating AI-Related CVE Analysis: Identification and Mapping to CWE and ATLAS">Preprint 2026</a>
+          </span>
+        </div>
+        <div class="authors"><strong>Franco Terranova</strong>, Sana Rekbi, <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a>, <a href="https://members.loria.fr/IChrisment/">Isabelle Chrisment</a></div>
+        <p class="desktop-only">Fine-tuning LMs to automatically map CVE descriptions to multiple cybersecurity threat taxonomies, including CWE, CAPEC, MITRE ATT&CK, and MITRE ATLAS, with a particular focus on improving classification performance on large-scale labeled datasets. A follow-up preprint focuses on AI-related CVEs, identifying them and mapping them to CWE and MITRE ATLAS in a low-data setting.</p>
+        <p class="mobile-only">Fine-tuning LMs to automatically map CVE descriptions to multiple threat taxonomies, including CWE, CAPEC, MITRE ATT&amp;CK and MITRE ATLAS. A follow-up preprint focuses on AI-related CVEs.</p>
+        <div class="paper-links">
+          <a href="https://github.com/terranovafr/CVE-LMTune">CVE-LMTune (GitHub)</a>
+          <a href="https://cve-lmxplore.lhs.inria.fr">CVE-LMXplore</a>
+          <a href="https://huggingface.co/Sana9">Models (Hugging Face)</a>
+          <a href="https://github.com/terranovafr/awesome-ml-for-cve-analysis">Awesome ML for CVE Analysis (GitHub)</a>
+          <a href="https://superviz.inria.fr/assets/pdf/plenary_26_06/CVE-LMTune_Framework.pdf">Talk @ SuperviZ (Campus Cyber)</a>
+          <a href="https://www.youtube.com/watch?v=tbexNO-rT18">Masterclass @ Forum InCyber Europe 2025</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <a class="paper-media" href="https://hal.science/hal-05182437v1"><img src="images/research/attackpaths.png" alt="RL agent selecting source, target and vulnerability in a continuous action embedding over the network graph" loading="lazy"></a>
+      <div>
+        <div class="paper-head">
+          <span class="paper-title">Generalizable RL Agents for Cyber-Attack Path Discovery</span>
+          <span class="venues">
+            <a class="venue-btn" href="https://hal.science/hal-04662428" title="Leveraging Deep Reinforcement Learning for Cyber-Attack Paths Prediction: Formulation, Generalization, and Evaluation">RAID 2024</a>
+            <a class="venue-btn" href="https://hal.science/hal-05182437v1" title="Scalable and Generalizable RL Agents for Attack Path Discovery via Continuous Invariant Spaces">RAID 2025</a>
+          </span>
+        </div>
+        <div class="authors"><strong>Franco Terranova</strong>, <a href="https://members.loria.fr/ALahmadi/">Abdelkader Lahmadi</a>, <a href="https://members.loria.fr/IChrisment/">Isabelle Chrisment</a></div>
+        <p class="desktop-only">Developing RL agents that model cyber-attacker behavior to identify and anticipate critical attack paths. Our RAID 2024 and RAID 2025 papers introduce novel approaches to improve generalizability and scalability, leveraging embedding models based on GNNs and LMs to enable knowledge transfer to unseen and larger network environments. This research is complemented by <b>Continuous CyberBattleSim</b>, our extension of Microsoft's CyberBattleSim, designed to provide more realistic, data-driven cyber-attack simulations.</p>
+        <p class="mobile-only">Developing RL agents that model cyber-attacker behavior to identify and anticipate critical attack paths, using GNN and LM embeddings to generalize to unseen and larger networks. Complemented by <b>Continuous CyberBattleSim</b>, our extension of Microsoft's CyberBattleSim.</p>
+        <div class="paper-links">
+          <a href="https://github.com/terranovafr/C-CyberBattleSim">C-CyberBattleSim (GitHub)</a>
+          <a href="https://blackhat.com/asia-26/arsenal/schedule/index.html#continuous-cyberbattlesim-a-more-realistic-simulation-for-ai-driven-attack-path-discovery-49908">Black Hat Asia 2026 Arsenal</a>
+          <a href="https://superviz.inria.fr/assets/pdf/plenary_25_03/terranova.pdf">Talk @ SuperviZ (Campus Cyber)</a>
+          <a href="https://superviz.inria.fr/assets/pdf/plenary_25_09/C-CyberBattleSim_Presentation_Terranova.pdf">Talk @ SuperviZ (LAAS-CNRS)</a>
+          <a href="https://si.u-tokyo.ac.jp/news/2025%e5%b9%b411%e6%9c%884%e6%97%a5-si-%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc%e5%8d%94%e5%8a%9b%e3%82%bb%e3%83%9f%e3%83%8a%e3%83%bc-pierre-francois-gimenez-%e6%b0%8f%ef%bc%8cfranco-terranova-%e6%b0%8f/">Talk @ University of Tokyo</a>
+          <a href="https://project.inria.fr/FranceJapanICST/9th-franco-japanese-cybersecurity-workshop-november-5th-7th-2025/">Talk @ Franco-Japanese Cybersecurity Workshop</a>
+          <a href="https://hal.science/hal-04462876">Poster @ Geilo Winter School 2024</a>
+          <a href="https://www.instagram.com/reel/DO8uqGEDd0E/">Stand @ Nuit de la Science</a>
+          <a href="https://www.fetedelascience.fr/quand-l-ia-anticipe-les-hackers">Stand @ Fête de la Science</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= OTHER PROJECTS ================= -->
+    <h2 class="section-heading" id="projects">Other Projects</h2>
+    <div class="projects">
+
+      <div class="project">
+        <a class="project-media" href="https://arxiv.org/abs/2311.18094"><img src="images/research/telescope23.png" alt="RL loop between a telescope agent and an offline dataset" loading="lazy"></a>
+        <div class="project-body">
+          <div class="project-title">Self-Driving Telescopes</div>
+          <div class="project-sub">Offline RL for survey scheduling · Fermilab Deep Skies Lab, 2023</div>
+          <div class="project-links">
+            <a href="https://arxiv.org/abs/2311.18094">NeurIPS 2023 ML4PS</a>
+            <a href="https://nips.cc/media/PosterPDFs/NeurIPS%202023/76236.png">Poster</a>
+            <a href="https://indico.fnal.gov/event/59506/contributions/269980/">Talk @ Fermilab New Perspectives</a>
+            <a href="https://indico.cern.ch/event/1252095/contributions/5593573/attachments/2731405/4748447/Presentation.pdf">Talk @ PyHEP 2023</a>
+            <a href="https://indico.cern.ch/event/1202995/contributions/5590226/attachments/2741344/4772507/Poster.pdf">Poster @ Hammers &amp; Nails</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <a class="project-media" href="https://doi.org/10.5281/zenodo.1309678"><img src="images/research/glideinwms.png" alt="GlideinWMS architecture" loading="lazy"></a>
+        <div class="project-body">
+          <div class="project-title">GlideinWMS</div>
+          <div class="project-sub">Pilot-based workload management for HTC · Fermilab, 2022</div>
+          <div class="project-links">
+            <a href="https://doi.org/10.5281/zenodo.1309678">Release (Zenodo)</a>
+            <a href="https://github.com/terranovafr/glideinwms">glideinwms (GitHub)</a>
+            <a href="https://doi.org/10.5281/zenodo.7097554">Dataset</a>
+            <a href="https://indico.fnal.gov/event/56264/contributions/251005/attachments/160073/211234/FinalReport.pdf">Report</a>
+            <a href="https://indico.fnal.gov/event/56264/contributions/251005/attachments/160073/210694/Final%20Presentation%20-%20Franco%20Terranova.pptx">Slides</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <a class="project-media photo" href="https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/artificial-intelligence-for-eye-health-in-space"><img src="images/research/esa.png" alt="Retinal examination with a tablet-mounted imaging device at ESA's European Astronaut Centre" loading="lazy"></a>
+        <div class="project-body">
+          <div class="project-title">AI for Astronaut Eye Health</div>
+          <div class="project-sub">Deep learning for SANS detection · ESA Spaceship EAC, 2022–23</div>
+          <div class="project-links">
+            <a href="https://patents.google.com/patent/US20250111507A1/en">Patent (US)</a>
+            <a href="https://patents.google.com/patent/EP4535282A1/en">Patent (EP)</a>
+            <a href="https://iafastro.directory/iac/paper/id/79035/summary/">IAC 2023 Abstract (Federated Learning)</a>
+            <a href="https://iafastro.directory/iac/paper/id/79032/summary/">IAC 2023 Abstract (Retina Monitoring)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <a class="project-media photo" href="https://www.overthedustymoon.com"><img src="images/research/moon.png" alt="Rock detection on the regolith conveyor belt" loading="lazy" style="object-position: center top;"></a>
+        <div class="project-body">
+          <div class="project-title">Over the Dusty Moon Challenge</div>
+          <div class="project-sub"><span class="desktop-only">Lunar regolith transport, 3rd place · Spaceship EAC, 2023. I built the rock object detection module and the IoT monitoring solution.</span><span class="mobile-only">Lunar regolith transport, 3rd place · Spaceship EAC, 2023. I built the rock detection module and the IoT solution.</span></div>
+          <div class="project-links">
+            <a href="https://www.overthedustymoon.com">Challenge</a>
+            <a href="http://spaceshipeac.nicepage.io">Team Website</a>
+            <a href="https://github.com/terranovafr/SmartMoonTransportationSystem">IoT Project (GitHub)</a>
+            <a href="https://www.youtube.com/watch?v=fW_xDUYDmQ0">Talk @ TNG</a>
+            <a href="https://isruinfo.com/public/docs/srr23/Poster%2031-Rejon-Lopez-Modular%20Regolith%20Transport%20Solution%20for%20the%20Moon.zip">Poster @ Space Resources Roundtable</a>
+            <a href="https://www.minesnewsroom.com/news/five-teams-around-world-compete-second-over-dusty-moon-challenge">News</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= TUTORIALS ================= -->
+    <section class="compact" id="tutorials" style="margin-top: 28px;">
+      <h2>Tutorials</h2>
+      <ul>
+        <li><span class="label">Reinforcement Learning for Graph Combinatorial Optimization</span> · LoG 2026, Boston, with <a href="https://victor.darvariu.me">Victor-Alexandru Darvariu</a>
+          (<a href="https://victor.darvariu.me/log2026.html">page</a>, <a href="https://www.youtube.com/live/xsfx0iiZAak?si=YnKO7O2N7LpGR4eY&t=24638">video</a>, <a href="https://github.com/terranovafr/RLforGCO-LoG2026">code</a>)</li>
+        <li><span class="label">Meta-Learning for RL: Generalizing Agents to Unseen Scenarios</span> · <a href="https://easss.upb.ro">EASSS 2025</a>, Bucharest
+          (<a href="https://gitlab.inria.fr/oanser/easss_2025_summer-school/-/blob/final/slides_theory_part.pdf?ref_type=heads">slides</a>, <a href="https://gitlab.inria.fr/oanser/easss_2025_summer-school">code</a>)</li>
+        <li><span class="label">Deep RL: Foundations and Environment Setup</span> · <a href="https://euramas.github.io/easss2024/">EASSS 2024</a>, Dublin
+          (<a href="files/EASSS_2024_Theory.pdf">slides</a>, <a href="files/EASSS_2024_Practical.pdf">lab</a>, <a href="files/easss-RL-tutorial-main.zip">code</a>)</li>
+        <li><span class="label">DeepLorIA network</span> · founder and organizer of AI tutorials at LORIA, Nancy, 2024–2026 (<a href="https://deeploria.netlify.app">website</a>):
+          <a href="https://deeploria.netlify.app/tutorials/24-11-06-deeprl/">Deep RL</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-01-15-llms/">LLMs</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-02-14-metalearning/">Meta-Learning</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-03-19-cnns/">CNNs</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-05-14-gnns/">GNNs</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-06-19-symai/">Symbolic AI</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-09-17-metarl/">Meta-RL</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-10-15-dgnn/">Dynamic GNNs</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-11-12-lmspeech/">LMs for Speech</a> ·
+          <a href="https://deeploria.netlify.app/tutorials/25-12-03-pointcloud/">Point Clouds</a></li>
+      </ul>
+    </section>
+
+    <!-- ================= TEACHING ================= -->
+    <section class="compact" id="teaching">
+      <h2>Teaching</h2>
+      <p class="intro-line">Teaching Assistant at <a href="https://idmc.univ-lorraine.fr">IDMC</a>, Université de Lorraine:</p>
+      <ul>
+        <li><span class="label">Data Science</span> <span class="muted">· M1 NLP · 2025, 2026</span></li>
+        <li><span class="label">Symbolic Artificial Intelligence</span> <span class="muted">· M1 NLP &amp; Cognitive Science · 2025</span></li>
+        <li><span class="label">Methods and Tools for Human Behavior Analysis</span> <span class="muted">· M2 Cognitive Science · 2025</span></li>
+        <li><span class="label">Introduction to Natural Language Processing</span> <span class="muted">· M1 NLP · 2025</span></li>
+        <li><span class="label">Probability and Statistics</span> <span class="muted">· M1 NLP · 2025</span></li>
+        <li><span class="label">Project Management Tools</span> <span class="muted">· M1 NLP · 2025</span></li>
+      </ul>
+      <p class="intro-line" style="margin-top:8px;"><span class="label">Supervision:</span> 1 M2 thesis, 1 M1 summer intern, 4 M1 students and 1 University of Cincinnati intern on automated vulnerability analysis with NLP (2025).</p>
+    </section>
+
+    <!-- ================= SERVICE ================= -->
+    <section class="compact" id="service">
+      <h2>Reviewing &amp; Service</h2>
+      <ul>
+        <li><span class="label">Area Chair:</span> <a href="https://neurreps.org/">NeurReps</a> @ NeurIPS 2026</li>
+        <li><span class="label">Reviewer:</span> NeurIPS 2025–26 · ESORICS 2026 · IJCNN 2025–26 · NOMS 2026 · IEEE TNSM · Int. J. of Network Management · RESSI 2025 · AAAI MARW 2024 · CSBJ</li>
+      </ul>
+    </section>
+
+    <div class="view-switch">
+      <a class="mobile-only" href="#" onclick="setDesktopView(true); return false;">See full desktop version</a>
+      <a class="back-mobile" href="#" onclick="setDesktopView(false); return false;">Back to mobile version</a>
+    </div>
+
+    <footer class="footer">Last updated December 2026</footer>
+  </main>
+  <script>
+    function setDesktopView(on) {
+      try { on ? localStorage.setItem('desktopView', '1') : localStorage.removeItem('desktopView'); } catch (e) {}
+      location.reload();
+    }
+  </script>
+</body>
+</html>
